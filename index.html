@@ -2161,6 +2161,107 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
     }
+
+
+    /* Responsive rendering and accessibility refinements */
+    :root { color-scheme: light; }
+    html { scroll-padding-top: 92px; }
+    body { overflow-x: hidden; }
+    .container { width: min(1248px, calc(100% - 48px)); }
+    .hero-grid > *, .feature-grid > *, .story-layout > *,
+    .product-grid > *, .collections-grid > *, .modal-split > *,
+    .checkout-grid > *, .regimen-controls > *, .checker-result-grid > * {
+      min-width: 0;
+    }
+    img { max-width: 100%; }
+    button, input, select, textarea { max-width: 100%; }
+    button { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+    }
+    .hero-media-16x9 img, .modal-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-card img { width: 100%; height: auto; object-fit: cover; }
+    .modal-card { overscroll-behavior: contain; }
+    .bag-drawer { padding-bottom: env(safe-area-inset-bottom); }
+    input, select, textarea { min-width: 0; }
+
+    @media (max-width: 1060px) {
+      .container { width: min(100% - 40px, 900px); }
+      .nav { gap: 12px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.84rem; }
+      .nav-controls { gap: 6px; }
+      .product-grid { gap: 18px; }
+    }
+
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .hero-grid { gap: 30px; }
+      .hero-media-16x9 { min-height: 220px; }
+      .section-head { align-items: flex-start; margin-bottom: 28px; }
+      .feature-grid { gap: 16px; }
+      .modal-card { width: min(720px, 100%); max-height: 92dvh; }
+      .modal-photo { min-height: 240px; max-height: 320px; }
+      .modal-info { padding: 22px; }
+    }
+
+    @media (max-width: 740px) {
+      html { scroll-padding-top: 78px; }
+      .container { width: calc(100% - 32px); }
+      .top-banner { padding: 10px 0; }
+      .top-banner-inner { gap: 10px; }
+      .top-banner-promo { font-size: 0.68rem; line-height: 1.5; }
+      .theme-switcher { width: 100%; justify-content: center; flex-wrap: wrap; }
+      .site-header { position: sticky; top: 0; }
+      .nav { height: 68px; gap: 8px; }
+      .brand { flex-shrink: 0; }
+      .nav-controls { margin-left: auto; }
+      .nav-controls .icon-pill-btn { min-height: 40px; padding: 8px 10px; }
+      .nav-links { top: 68px; z-index: 35; max-height: calc(100dvh - 90px); overflow-y: auto; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3.4rem); overflow-wrap: anywhere; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .btn { flex: 1 1 160px; }
+      .hero-frame-wrap { padding: 10px; }
+      .hero-media-16x9 { min-height: 0; }
+      .hero-metrics { gap: 10px; }
+      .section-head { display: grid; gap: 12px; }
+      .feature-grid { grid-template-columns: minmax(0, 1fr); }
+      .product-grid { grid-template-columns: minmax(0, 1fr); }
+      .collections-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-inner { align-items: flex-start; }
+      .footer-links { gap: 12px 16px; }
+      .modal-backdrop { padding: 12px; align-items: flex-start; overflow-y: auto; }
+      .modal-card { margin: auto 0; max-height: calc(100dvh - 24px); border-radius: 14px; }
+      .modal-split { grid-template-columns: minmax(0, 1fr); }
+      .modal-photo { min-height: 190px; max-height: 230px; }
+      .modal-info { padding: 18px; }
+      .checkout-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .bag-drawer { width: min(100%, 470px); }
+      .drawer-top, .drawer-bottom { padding-left: 16px; padding-right: 16px; }
+      .checker-textarea { min-height: 120px; }
+    }
+
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 24px); }
+      .nav { height: 64px; }
+      .brand { font-size: 0.95rem; }
+      .nav-controls .icon-pill-btn { padding: 7px 8px; font-size: 0.76rem; }
+      .nav-links { top: 64px; }
+      .theme-pill { font-size: 0.68rem; padding: 6px 8px; }
+      .collections-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-metric strong { font-size: 1.2rem; }
+      .modal-backdrop { padding: 8px; }
+      .modal-card { max-height: calc(100dvh - 16px); }
+    }
+
   </style>
 </head>
 <body>
@@ -2894,8 +2995,7 @@
           pregnancySafe: true
         },
         actives: ["Camellia Japonica Seed Oil", "Tanacetum Annuum Flower Oil", "Bisabolol"],
-        skinTags: ["All", "Dry", "Sensitive"],
-        routineTime: "PM · First cleanse / SPF melt",
+        skinTags: ["All", "Dry", "Sensitive"],        routineTime: "PM · First cleanse / SPF melt",
         ritualSteps: [
           "Scoop a dime-sized amount onto dry skin and massage for 30 seconds to melt mineral SPF.",
           "Add a splash of warm water to transform the balm into a silky rinse-clean milk.",
@@ -2995,7 +3095,8 @@
         name: "Hibiscus AHA Resurfacing Toner",
         category: "Cleansers",
         price: 36,
-        salePrice: 30,        potency: 4,
+        salePrice: 30,
+        potency: 4,
         rating: 4.8,
         reviews: 148,
         safetyScore: 87,
@@ -3894,7 +3995,6 @@
             </li>`;
         }).join("");
       }
-
       const bagProducts = entries.map(e => e.product);
       const upsellCandidate = PRODUCTS.find(p => !bagProducts.some(bp => bp.id === p.id)) || PRODUCTS[5];
       const upsellOpt = upsellCandidate.options[0];
@@ -3994,7 +4094,8 @@
               </div>
             </div>
             <div class="spec-box">
-              <div class="spec-line"><span>Vessel &amp; Refill</span><span>${p.packaging || "Refillable UV-Protected Glass"}</span></div>              <div class="spec-line"><span>Ritual Timing</span><span>${p.routineTime}</span></div>
+              <div class="spec-line"><span>Vessel &amp; Refill</span><span>${p.packaging || "Refillable UV-Protected Glass"}</span></div>
+              <div class="spec-line"><span>Ritual Timing</span><span>${p.routineTime}</span></div>
               <div class="spec-line"><span>Volume / Format</span><span>${p.weight}</span></div>
             </div>
           </div>`;
@@ -4892,8 +4993,7 @@
       const qvOpt = e.target.closest("[data-qv-opt]");
       if (qvOpt) {
         activeQuickView.option = qvOpt.dataset.qvOpt;
-        document.querySelectorAll("[data-qv-opt]").forEach(b => b.classList.toggle("active", b === qvOpt));
-        const p = PRODUCTS.find(item => item.id === activeQuickView.id);
+        document.querySelectorAll("[data-qv-opt]").forEach(b => b.classList.toggle("active", b === qvOpt));        const p = PRODUCTS.find(item => item.id === activeQuickView.id);
         if (p) updateQuickViewPriceDisplay(p);
         return;
       }
@@ -4993,7 +5093,8 @@
       if (e.target.closest("[data-clear-filters]")) {
         filterState = {
           category: "All",
-          savedOnly: false,          skin: "All",
+          savedOnly: false,
+          skin: "All",
           minScore: 0,
           standards: {
             fragranceFree: false,
