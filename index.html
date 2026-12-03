@@ -2262,6 +2262,76 @@
       .modal-card { max-height: calc(100dvh - 16px); }
     }
 
+  
+    /* Mobile header: keep the brand and action controls on separate rows. */
+    @media (max-width: 900px) {
+      .site-header { overflow: visible; }
+      .nav {
+        position: relative;
+        height: auto;
+        min-height: 108px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .brand {
+        flex: 1 1 100%;
+        min-height: 38px;
+        padding-right: 52px;
+        font-size: 1.05rem;
+      }
+      .nav-controls { display: contents; }
+      .nav-controls .icon-pill-btn {
+        flex: 1 1 calc(25% - 8px);
+        min-width: 0;
+        max-width: none;
+        height: 42px;
+        min-height: 42px;
+        padding: 6px 5px;
+        justify-content: center;
+        gap: 4px;
+        font-size: 0.72rem;
+        line-height: 1.1;
+        white-space: normal;
+      }
+      .nav-controls .count-chip {
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        font-size: 0.66rem;
+        flex-shrink: 0;
+      }
+      .nav-toggle {
+        display: grid;
+        position: absolute;
+        top: 10px;
+        right: 0;
+        z-index: 40;
+      }
+      .nav-links {
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 35;
+        width: 100%;
+      }
+    }
+    @media (max-width: 420px) {
+      .nav { min-height: 104px; gap: 7px; }
+      .brand { font-size: 1rem; }
+      .nav-controls .icon-pill-btn {
+        flex-basis: calc(25% - 6px);
+        padding-left: 3px;
+        padding-right: 3px;
+        font-size: 0.66rem;
+      }
+      .nav-controls .count-chip { min-width: 16px; height: 16px; }
+    }
+
   </style>
 </head>
 <body>
